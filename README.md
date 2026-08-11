@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Freelango
 
-## Getting Started
+Freelango is a lightweight Next.js marketplace prototype for freelancers and clients. It includes profile models, simple search/embedding support using HuggingFace, image uploads via Cloudinary, JWT-based auth, and MongoDB-backed persistence.
 
-First, run the development server:
+## Key features
+- Freelancer profiles and gigs (`src/models/`)
+- API routes for auth, search, upload, and freelancers (`src/app/api/`)
+- Embeddings via HuggingFace for semantic search (`src/lib/huggingface.ts`)
+- Cloudinary integration for file uploads (`src/lib/cloudinary.ts`)
+- JWT auth helpers using `jose` and cookie-based sessions (`src/lib/jwt.ts`)
+- MongoDB client + Mongoose models (`src/lib/mongodb.ts`, `src/mongoose.ts`, `src/models/`)
+
+## Tech stack
+- Next.js 14 (App Router)
+- React 18
+- Tailwind CSS
+- MongoDB / Mongoose
+- Cloudinary (uploads)
+- HuggingFace Inference API (embeddings)
+- `jose` for Edge-compatible JWTs
+
+## Project structure (high level)
+- `app/` — Next app routes, pages and API route handlers
+- `components/` — UI components (`Navbar.tsx`, `Footer.tsx`, `FreelancerCard.tsx`, ...)
+- `lib/` — helpers and integrations (`cloudinary.ts`, `huggingface.ts`, `mongodb.ts`, `jwt.ts`)
+- `models/` — Mongoose schemas (`Freelancer.ts`, `Gig.ts`, `Proposal.ts`, `User.ts`)
+- `scripts/seed.js` — seed helper (run with `npm run seed`)
+
+## Requirements
+- Node.js 18+ (recommended)
+- A MongoDB connection (Atlas recommended)
+- A Cloudinary account for uploads
+- A HuggingFace API key for embeddings
+
+## Environment variables
+Create a `.env.local` file in the project root and add at minimum:
+
+- `MONGODB_URI` — MongoDB connection string
+- `CLOUDINARY_CLOUD_NAME`
+- `CLOUDINARY_API_KEY`
+- `CLOUDINARY_API_SECRET`
+- `HUGGINGFACE_API_KEY`
+- `NEXTAUTH_SECRET` (or `NEXTAUTH_SECRET` will be used by `src/lib/jwt.ts`)
+
+The repository warns when optional vars are missing; some runtime features will fail without them (uploads, embeddings, DB access).
+
+## Install and run
+Install dependencies and run the dev server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Available scripts (from `package.json`):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `dev` — Start Next.js in development
+- `build` — Build for production
+- `start` — Start the production server
+- `lint` — Run ESLint
+- `seed` — Seed demo data (`node --env-file=.env.local scripts/seed.js`)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Seed data
+If you want example data, set `MONGODB_URI` in `.env.local` and run:
 
-## Learn More
+```bash
+npm run seed
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy
+This is a standard Next.js app — Vercel is the recommended host but any Node-hosting or container-based platform works. Ensure environment variables are configured in your provider.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contributing
+PRs and issues are welcome. Please open an issue for feature requests or bugs, and send a focused PR for code changes.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
+MIT
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+If you'd like, I can also initialize the git repo locally, create a public GitHub repository named `Freelango`, and push the initial commit. Reply `yes` to proceed and I'll run the commands (the `gh` CLI may prompt for authentication if needed).
